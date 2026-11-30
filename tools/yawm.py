@@ -131,7 +131,9 @@ def cmd_diag(cfg, token, uid, hid, host):
     if isinstance(probs, list):
         probs = {str(x): {} for x in probs}
     order = {"FATAL": 0, "CRITICAL": 1, "POSSIBLE_PROBLEM": 2, "RECOMMENDATION": 3}
-    present = [(k, v) for k, v in probs.items() if (v or {}).get("state") != "ABSENT"]
+    # ABSENT — проверка пройдена, NOT_APPLICABLE — к сайту не относится (Яндекс сам так помечает)
+    present = [(k, v) for k, v in probs.items()
+               if (v or {}).get("state") not in ("ABSENT", "NOT_APPLICABLE")]
     present.sort(key=lambda kv: order.get((kv[1] or {}).get("severity"), 9))
     print("проверок всего: %d, сработало: %d" % (len(probs), len(present)))
     for k, v in present:
