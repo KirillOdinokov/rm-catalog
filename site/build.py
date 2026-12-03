@@ -239,11 +239,12 @@ def main():
     open(os.path.join(C.BASE, "dist_nginx", "rex-redirects.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
 
     n = sitemap(urls, dates)
-    # в robots.txt — имя, которое знает Яндекс.Вебмастер (sitemap_index.xml);
-    # sitemap.xml живёт для Google Search Console, он подан там вручную
+    # В robots.txt — sitemap.xml: запись о sitemap_index.xml в Вебмастере «залипла»
+    # (скачивание 10.10.2026, 6 URL, POST-методы Яндекса отдают 504 с 16.11.2026), а новый URL
+    # Яндекс заводит как новую запись и обходит заново. Оба файла — байт в байт одно и то же.
     open(os.path.join(C.DIST, "robots.txt"), "w", encoding="utf-8").write(
         "User-agent: *\nAllow: /\nDisallow: /search\nClean-param: utm_source&utm_medium&utm_campaign\n"
-        "Sitemap: %s/sitemap_index.xml\n" % C.SITE)
+        "Sitemap: %s/sitemap.xml\n" % C.SITE)
     idx = search_index(m)
 
     files = sum(len(fs) for _r, _d, fs in os.walk(C.DIST))
