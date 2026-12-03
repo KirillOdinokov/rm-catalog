@@ -57,8 +57,8 @@ def head(title, desc, path, noindex=False, extra="", ld="", og_image=None, canon
 <link rel="apple-touch-icon" href="/assets/apple-touch.png">
 <link rel="preload" href="/assets/fonts/geologica-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=9">
-<script defer src="/assets/site.js?v=5"></script>
+<link rel="stylesheet" href="/assets/site.css?v=10">
+<script defer src="/assets/site.js?v=6"></script>
 %s
 %s
 </head>
@@ -258,13 +258,31 @@ def footer(no_visit=False):
   </div>
 </div></footer>
 <button class="up" id="up" aria-label="Наверх">↑</button>
-%s</body></html>""" % (art.mark(), esc(C.DEALER), visit, groups, info,
+%s%s</body></html>""" % (art.mark(), esc(C.DEALER), visit, groups, info,
                     C.PHONE_HREF, art.icon("phone"), esc(C.PHONE),
                     C.EMAIL, art.icon("mail"), C.EMAIL,
                     art.icon("pin"), esc(C.ADDR),
                     art.icon("pin"), esc(C.ADDR_2),
                     art.icon("clock"), esc(C.HOURS),
-                    "Информация на сайте не является публичной офертой", analytics())
+                    "Информация на сайте не является публичной офертой", analytics(), cookie_notice())
+
+
+def cookie_notice():
+    """Информационное уведомление о cookie и веб-аналитике.
+
+    Ничего не блокирует: счётчик Метрики грузится из `analytics()` независимо от него,
+    кнопка «Понятно» только скрывает плашку и запоминает выбор в localStorage.
+    """
+    return """
+<div class="cn" id="cn" role="note" aria-label="Уведомление об использовании cookie">
+  <div class="cn__in">
+    <p class="cn__txt">Мы используем файлы cookie и Яндекс.Метрику, чтобы понимать,
+      как используется сайт, и делать его удобнее. Продолжая просмотр страниц,
+      вы соглашаетесь с этим. Подробнее — в
+      <a href="/politika-konfidencialnosti">политике конфиденциальности</a>.</p>
+    <button class="cn__ok" id="cn-ok" type="button">Понятно</button>
+  </div>
+</div>"""
 
 
 def page(path, title, desc, body, noindex=False, extra_head="", no_visit=False,

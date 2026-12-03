@@ -621,3 +621,18 @@ p:last-child { margin-bottom: 0; }
 @media (max-width: 620px) {
   .callist { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* уведомление о cookie: информационное, ничего не блокирует */
+.cn { position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; background: var(--card); border-top: 3px solid var(--acc); box-shadow: 0 -18px 40px -24px rgba(13, 43, 62, .45); transform: translateY(0); transition: transform .22s var(--ease), opacity .22s var(--ease); }
+.cn--hide { transform: translateY(110%); opacity: 0; }
+.cn__in { max-width: 1180px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 18px; }
+.cn__txt { margin: 0; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+.cn__txt a { color: var(--acc); text-decoration: none; border-bottom: 1px solid rgba(0, 136, 204, .35); }
+.cn__txt a:hover { border-bottom-color: var(--acc); }
+.cn__ok { margin-left: auto; flex: 0 0 auto; padding: 9px 18px; border: 1px solid var(--acc); background: var(--acc); color: #fff; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.cn__ok:hover { filter: brightness(.94); }
+@media (max-width: 720px) {
+  .cn__in { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 16px 14px; }
+  .cn__txt { font-size: 12px; }
+  .cn__ok { margin-left: 0; width: 100%; }
+}

@@ -167,3 +167,18 @@
     });
   });
 })();
+
+/* уведомление о cookie: только информирует, Метрику не блокирует */
+(function () {
+  var box = document.getElementById('cn');
+  if (!box) return;
+  var KEY = 'rex_cn_ok_v1';
+  try { if (localStorage.getItem(KEY)) { box.parentNode.removeChild(box); return; } } catch (e) {}
+  var btn = document.getElementById('cn-ok');
+  function hide() {
+    box.classList.add('cn--hide');
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 260);
+  }
+  if (btn) btn.addEventListener('click', hide);
+})();
