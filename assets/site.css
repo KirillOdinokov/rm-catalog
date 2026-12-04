@@ -636,3 +636,23 @@ p:last-child { margin-bottom: 0; }
   .cn__txt { font-size: 12px; }
   .cn__ok { margin-left: 0; width: 100%; }
 }
+/* блок «Технические решения» со ссылкой на альбом узлов (внешняя ссылка, не баннер) */
+.uzly { margin: 26px 0 6px; padding: 18px 20px; background: var(--card); border: 1px solid var(--line-2); border-left: 3px solid var(--acc); }
+.uzly__k { display: block; font-family: var(--mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.uzly__t { display: block; font-size: 16.5px; line-height: 1.25; color: var(--ink); margin-bottom: 6px; }
+.uzly__p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+.uzly__a { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--acc); text-decoration: none; border-bottom: 1px solid rgba(0, 136, 204, .35); padding-bottom: 2px; }
+.uzly__a:hover { border-bottom-color: var(--acc); }
+.uzly-inline { margin-top: 22px; padding-top: 16px; border-top: 1px dashed var(--line-2); font-size: 14px; }
+.uzly-inline a { color: var(--acc); }
+.uzly-wrap { padding-top: 8px; padding-bottom: 8px; }
+@media (max-width: 620px) {
+  .uzly { padding: 15px 16px; margin-top: 22px; }
+  .uzly__t { font-size: 15.5px; }
+}
+/* широкие таблицы в импортированных статьях больше не расширяют страницу на телефоне:
+   таблица скроллится внутри себя, вёрстка остаётся в 390 px */
+@media (max-width: 720px) {
+  .prose table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .prose table td, .prose table th { white-space: normal; }
+}

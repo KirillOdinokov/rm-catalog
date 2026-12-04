@@ -58,6 +58,18 @@ def _post_body(a):
     return ""
 
 
+def _uzly_aside(kicker, title, text, url, anchor):
+    """Блок «Технические решения» со ссылкой на альбом узлов (uzloteka.ru).
+
+    Требования брифа docs/links/01-rex.md: ссылка живёт в контенте, не в шапке/подвале;
+    rel не ставим (index, follow), target не задаём; 1–2 ссылки на страницу.
+    """
+    return ('<aside class="uzly"><span class="uzly__k">%s</span>'
+            '<b class="uzly__t">%s</b><p class="uzly__p">%s</p>'
+            '<a class="uzly__a" href="%s">%s <span aria-hidden="true">→</span></a></aside>'
+            % (esc(kicker), esc(title), esc(text), url, esc(anchor)))
+
+
 class Model(object):
     def __init__(self):
         m = json.load(open(os.path.join(C.DATA, "model.json"), encoding="utf-8"))
@@ -622,6 +634,13 @@ def product(p):
        '<div class="wrap">%s</div>' % visit_block(p["cats"]),
        ct["body"], side_spec, faq_block(ct["faq"]))
 
+    if p["slug"] in UZLY_PRODUCTS:
+        body += ('<div class="wrap uzly-wrap">%s</div>' % _uzly_aside(
+            "Технические решения", "Гидрошпонки: типоразмеры и узлы",
+            "Все сечения шпонок и привязка к узлам рабочих и деформационных швов — "
+            "в каталоге гидрошпонок с разрезами.",
+            UZLY_CAT, UZLY_PRODUCTS[p["slug"]]))
+
     if similar:
         body += """
 <section class="sec sec--tight" style="background:#e9f4fb"><div class="wrap">
@@ -654,6 +673,57 @@ POST_CATS = {
     "kleevye-ankernye-sistemy": "Крепёж и клеевые системы",
     "inekcionnye-tehnologii": "Инъекционные технологии",
     "stroitelnye-normy": "Нормативы и расчёт",
+}
+
+# ---------------------------------------------------------------- внешние ссылки на Узлотеку
+# Бриф: E:\Сайты\bimly.ru\docs\links\01-rex.md (04.12.2026). Правила: ссылка в контенте,
+# не в шапке/подвале, без rel и target, 1–2 на страницу, анкор разный на разных страницах.
+UZLY_URL = "https://uzloteka.ru/uzly/reks/"
+UZLY_CAT = "https://uzloteka.ru/catalog/gidroshponki/"
+UZLY_NORM = "https://uzloteka.ru/norm/"
+
+# статьи про гидроизоляцию, швы и вводы — отобраны по фактам: показы GSC и просмотры Метрики
+UZLY_ARTICLES = {
+    "gidroizolyaciya-tonnelej-podzemnyh-sooruzhenij": {
+        "inline": "узлы гидроизоляции тоннелей и вводов",
+        "text": "Разрезы обделки, вводов коммуникаций и деформационных швов с раскладкой "
+                "материалов собраны в альбоме узлов гидроизоляции подземных сооружений.",
+        "anchor": "узлы гидроизоляции с чертежами",
+    },
+    "gidroshponki-klassifikaciya-montazh-raschet": {
+        "inline": "узлы деформационных швов с чертежами",
+        "text": "Как шпонка садится в узел — от прижимной до наружной — показано на разрезах "
+                "с привязкой к конструкции и порядком бетонирования.",
+        "anchor": "узлы гидроизоляции швов",
+    },
+    "germetizaciya-deformacionnyh-shvov-beton": {
+        "inline": "узлы герметизации швов",
+        "text": "Типовые разрезы деформационных швов — с гидрошпонкой, лентой и герметиком — "
+                "есть в альбоме узлов гидроизоляции.",
+        "anchor": "узлы гидроизоляции деформационных швов",
+    },
+    "inekcionnaya-gidroizolyaciya-tonnelej-metro": {
+        "inline": "узлы гидроизоляции метротоннелей",
+        "text": "Вводы, примыкания и швы обделки с раскладкой материалов для инъекционных работ "
+                "разобраны на разрезах в альбоме узлов.",
+        "anchor": "узлы гидроизоляции подземных сооружений",
+    },
+}
+
+# статьи про нормативы: ссылка на подборку СП/ГОСТ
+UZLY_NORMS = {
+    "sp-63-13330-2018-betonnye-konstrukcii-obzor": "нормативы по гидроизоляции",
+    "gost-32016-2012-trebovaniya-remont-betona": "СП и ГОСТ по гидроизоляции",
+}
+
+# карточки категории «Гидроизоляция бетона» — шпонки и ленты, ближе всего к узлам швов
+UZLY_PRODUCTS = {
+    "gidroshponka-reks-p-4": "гидрошпонки: типоразмеры и узлы",
+    "gidroshponka-reks-p-5": "узлы швов с гидрошпонкой",
+    "gidroshponka-reks-p-6": "типоразмеры гидрошпонок",
+    "gidroshponka-reks-p-2-s-prizhimom": "прижимные гидрошпонки в узлах швов",
+    "gidroshponka-thg-2p": "гидрошпонки для рабочих швов",
+    "gidroshponka-reks-thr-10p": "наружные гидрошпонки: узлы",
 }
 
 
@@ -777,6 +847,18 @@ def article(a):
                 ["/blog", "/shop", "/kalkulyatory", "/kontakty", "/politika-konfidencialnosti"] +
                 [u for u, _n in C.INFO_PAGES])
     body_html = _fix_article(_post_body(a), known)
+    slug_a = a["slug"]
+    if slug_a in UZLY_ARTICLES:
+        u = UZLY_ARTICLES[slug_a]
+        body_html += ('<p class="uzly-inline">Готовые разрезы узлов с составом материалов '
+                      'и порядком работ — <a href="%s">%s</a>.</p>' % (UZLY_URL, esc(u["inline"])))
+        body_html += _uzly_aside("Технические решения", "Узлы гидроизоляции с чертежами",
+                                 u["text"], UZLY_URL, u["anchor"])
+    elif slug_a in UZLY_NORMS:
+        body_html += _uzly_aside("Что почитать", "Нормативы и типовые узлы",
+                                 "Действующие СП и ГОСТ по гидроизоляции, швам и ремонту "
+                                 "бетона — в подборке нормативов с пояснениями.",
+                                 UZLY_NORM, UZLY_NORMS[slug_a])
     cov = images.article(a)
     cover_html = ('<img class="art__cover" src="/assets/img/%s" alt="%s" width="760" height="428" '
                   'loading="eager" decoding="async">' % (cov, esc(a["title"]))) if cov else ""
