@@ -127,13 +127,16 @@ def sitemap(urls, dates=None):
         items.append(node)
     xml = ('<?xml version="1.0" encoding="UTF-8"?>'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(items) + "</urlset>")
-    # Два одинаковых файла под разными именами — вынужденно:
-    #  - sitemap_index.xml — этот адрес зашит в Яндекс.Вебмастере (смена файла на стороне
-    #    Яндекса недоступна с 16.11.2026, POST-методы API отдают 504), имя осталось от Yoast;
-    #  - sitemap.xml — этот адрес подан в Google Search Console и указан в robots.txt раньше.
-    # Содержимое одно и то же, поддерживать надо оба.
-    for name in ("sitemap.xml", "sitemap_index.xml"):
-        open(os.path.join(C.DIST, name), "w", encoding="utf-8").write(xml)
+    open(os.path.join(C.DIST, "sitemap.xml"), "w", encoding="utf-8").write(xml)
+    # sitemap_index.xml — настоящий индекс (как и было у прежнего Yoast-файла): в Вебмастере
+    # запись заведена с типом INDEX_SITEMAP и 6 «детьми», сменить её нельзя (POST-API Яндекса
+    # отдаёт 504 с 16.11.2026). Отдаём валидный sitemapindex с одним ребёнком — sitemap.xml,
+    # чтобы Яндекс, придя по старому адресу, получил ожидаемую структуру и дошёл до 365 URL.
+    idx = ('<?xml version="1.0" encoding="UTF-8"?>'
+           '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+           '<sitemap><loc>%s/sitemap.xml</loc><lastmod>%s</lastmod></sitemap>'
+           '</sitemapindex>' % (C.SITE, dates.get("/") or time.strftime("%Y-%m-%d")))
+    open(os.path.join(C.DIST, "sitemap_index.xml"), "w", encoding="utf-8").write(idx)
     return len(urls)
 
 
