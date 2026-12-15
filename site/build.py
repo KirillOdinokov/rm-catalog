@@ -237,7 +237,11 @@ def main():
     lines += ["/cart-2 / 301", "/checkout-2 / 301", "/wishlist / 301", "/my-account / 301",
               "/calculators /kalkulyatory 301", "/calculators/ /kalkulyatory 301",
               # дубль из прайса: та же позиция, что /hacut-ochistitel
-              "/hacut-ochistitel-2 /hacut-ochistitel 301"]
+              "/hacut-ochistitel-2 /hacut-ochistitel 301",
+              # снят с сайта 15.12.2026 по решению клиента — 301 на главную
+              "/gidroizolyacionnaya-membrana-mvr / 301",
+              # раздел «Геомембраны» опустел после снятия мембраны MBP
+              "/geomembrany /gidroizolyaciya-betona 301"]
     os.makedirs(os.path.join(C.BASE, "dist_nginx"), exist_ok=True)
     open(os.path.join(C.BASE, "dist_nginx", "rex-redirects.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
 

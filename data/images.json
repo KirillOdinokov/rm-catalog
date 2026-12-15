@@ -52,10 +52,6 @@
    "file": "p/gidroshponka-reks-th-shd.webp",
    "bytes": 14656
   },
-  "gidroizolyacionnaya-membrana-mvr": {
-   "file": "p/gidroizolyacionnaya-membrana-mvr.webp",
-   "bytes": 88594
-  },
   "reks-gidrolenta": {
    "file": "p/reks-gidrolenta.webp",
    "bytes": 12676
@@ -1520,5 +1516,5 @@
    "file": "a/pronikayuschaya-gidroizolyatsiya-tehnologiya-primeneniya-i-montazha-po.webp"
   }
  },
- "total_bytes": 6442524
+ "total_bytes": 6353930
 }

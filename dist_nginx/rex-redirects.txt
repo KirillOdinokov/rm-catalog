@@ -11,7 +11,6 @@
 /product/gidroshponka-reks-p-4 /gidroshponka-reks-p-4 301
 /product/gidroshponka-reks-p-2-s-prizhimom /gidroshponka-reks-p-2-s-prizhimom 301
 /product/gidroshponka-reks-th-shd /gidroshponka-reks-th-shd 301
-/product/gidroizolyacionnaya-membrana-mvr /gidroizolyacionnaya-membrana-mvr 301
 /product/reks-gidrolenta /reks-gidrolenta 301
 /product/hacut-kat /hacut-kat 301
 /product/hasoil-rokstab /hasoil-rokstab 301
@@ -240,3 +239,5 @@
 /calculators /kalkulyatory 301
 /calculators/ /kalkulyatory 301
 /hacut-ochistitel-2 /hacut-ochistitel 301
+/gidroizolyacionnaya-membrana-mvr / 301
+/geomembrany /gidroizolyaciya-betona 301

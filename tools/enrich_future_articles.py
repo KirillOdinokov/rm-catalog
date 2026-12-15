@@ -41,7 +41,7 @@ POOLS = [
      ["reks-gidrolenta", "gidroshponka-reks-p-4", "gidroshponka-thg-2p", "reks-bento-svello-25h20-mm"]),
     (r"мембран",
      "гидроизоляции мембранами",
-     ["gidroizolyacionnaya-membrana-mvr", "reks-bento-svello-25h20-mm"]),
+     ["reks-bento-svello-25h20-mm"]),
     (r"стяжк|ровнител|наливн|пол|гараж|склад|паркинг|производствен",
      "устройства полов",
      ["reks-53s", "reks-np-3000", "reks-epo-top", "reks-epo-prajmer"]),
