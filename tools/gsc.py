@@ -74,28 +74,51 @@ def submit(sc):
         print("sitemaps.submit:", type(exc).__name__, str(exc)[:250])
 
 
+def _q(sc, a, b, dims=None, limit=15):
+    body = {"startDate": str(a), "endDate": str(b), "rowLimit": limit}
+    if dims:
+        body["dimensions"] = dims
+    return sc.searchanalytics().query(siteUrl=SITE, body=body).execute().get("rows", [])
+
+
 def report(sc):
-    body = {"startDate": "2026-10-19", "endDate": "2026-11-16",
-            "dimensions": ["query"], "rowLimit": 15}
+    """Показы/клики за 28 дней + разбивка по неделям. Даты — скользящие (GSC отстаёт на ~3 дня)."""
+    import datetime
+    end = datetime.date.today() - datetime.timedelta(days=3)
+    start = end - datetime.timedelta(days=27)
     try:
-        rows = sc.searchanalytics().query(siteUrl=SITE, body=body).execute().get("rows", [])
+        total = _q(sc, start, end, None, 1)
     except Exception as exc:
         print("данных пока нет:", type(exc).__name__, str(exc)[:200])
         return
-    if not rows:
+    if not total:
         print("данных пока нет — сайт ещё не набрал показы")
         return
-    print("топ запросов:")
+    t = total[0]
+    print("GSC: %s .. %s (28 дней)" % (start, end))
+    print("  показы %d | клики %d | CTR %.1f%% | ср. позиция %.1f" % (
+        t.get("impressions", 0), t.get("clicks", 0), t.get("ctr", 0) * 100, t.get("position", 0)))
+    print("\nпо неделям:")
+    for i in range(4):
+        e = end - datetime.timedelta(days=7 * i)
+        a = e - datetime.timedelta(days=6)
+        r = _q(sc, a, e, None, 1)
+        if r:
+            x = r[0]
+            print("   %s..%s  показы %5d  клики %3d  CTR %.2f%%  поз. %.1f" % (
+                a, e, x.get("impressions", 0), x.get("clicks", 0),
+                x.get("ctr", 0) * 100, x.get("position", 0)))
+    rows = _q(sc, start, end, ["page"], 15)
+    print("\nтоп страниц (28 дней):")
+    for r in rows:
+        print("   %-52s показы %4d, клики %3d, поз. %.1f" % (
+            r["keys"][0].replace("https://rex.moscow/", "/")[:52],
+            r.get("impressions", 0), r.get("clicks", 0), r.get("position", 0)))
+    rows = _q(sc, start, end, ["query"], 15)
+    print("\nтоп запросов (28 дней):")
     for r in rows:
         print("   %-44s показы %4d, клики %3d, поз. %.1f" % (
             r["keys"][0][:44], r.get("impressions", 0), r.get("clicks", 0), r.get("position", 0)))
-    body["dimensions"] = ["page"]
-    rows = sc.searchanalytics().query(siteUrl=SITE, body=body).execute().get("rows", [])
-    print("\nтоп страниц:")
-    for r in rows:
-        print("   %-52s показы %4d, клики %3d" % (
-            r["keys"][0].replace("https://rex.moscow/", "/")[:52],
-            r.get("impressions", 0), r.get("clicks", 0)))
 
 
 def main():
